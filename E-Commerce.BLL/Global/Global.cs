@@ -1,0 +1,13 @@
+﻿global using E_Commerce.BLL.Service.Abstraction;
+global using E_Commerce.BLL.ModelVM.ResponseResult;
+global using E_Commerce.BLL.ModelVM.Employee;
+global using E_Commerce.DAL.Repo.Abstraction;
+global using E_Commerce.DAL.Repo.Implementation;
+global using E_Commerce.BLL.Service.Implementation;
+global using Microsoft.Extensions.DependencyInjection;
+global using AutoMapper;
+global using E_Commerce.BLL.Mapper;
+global using E_Commerce.DAL.Entity;
+global using E_Commerce.BLL.ModelVM.Department;
+global using E_Commerce.BLL.Helper;
+global using Microsoft.AspNetCore.Http;

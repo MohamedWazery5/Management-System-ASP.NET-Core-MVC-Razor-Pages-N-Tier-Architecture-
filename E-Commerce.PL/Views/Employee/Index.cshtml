@@ -1,0 +1,59 @@
+﻿@using E_Commerce.BLL.ModelVM.Employee
+@using E_Commerce.BLL.ModelVM.ResponseResult
+@model Response<List<GetEmployeeVM>>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">Employees</h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Add Employee
+        </a>
+    </div>
+
+    @if (Model?.result != null && Model.result.Any())
+    {
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Salary</th>
+                    <th>Department</th>
+                    <th style="width:200px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var emp in Model.result)
+                {
+                    <tr>
+                        <td>@emp.Id</td>
+                        <td>@emp.Name</td>
+                        <td>@emp.Salary.ToString("C")</td>
+                        <td>@emp.DepartmentName</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@emp.Id" class="btn btn-sm btn-info text-white me-1">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-warning me-1">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No employees found.
+        </div>
+    }
+</div>

@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center my-5">
+    <h1 class="display-5 fw-bold text-primary mb-3">Welcome to  Management System</h1>
+    <p class="lead text-muted mb-4">
+        Manage your departments, employees, and business data efficiently.
+    </p>
+
+    <a asp-controller="Department" asp-action="Index" class="btn btn-primary btn-lg mx-2">
+        <i class="bi bi-building"></i> Manage Departments
+    </a>
+
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-success btn-lg mx-2">
+        <i class="bi bi-person-badge"></i> Manage Employees
+    </a>
+</div>
+
+<hr class="my-5" />
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <i class="bi bi-people-fill text-primary fs-1 mb-3"></i>
+                <h5 class="card-title fw-bold">Departments</h5>
+                <p class="card-text text-muted">
+                    View and organize company departments with their respective areas.
+                </p>
+                <a asp-controller="Department" asp-action="Index" class="btn btn-outline-primary">View Departments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <i class="bi bi-person-workspace text-success fs-1 mb-3"></i>
+                <h5 class="card-title fw-bold">Employees</h5>
+                <p class="card-text text-muted">
+                    Manage employee information, salaries, and department assignments.
+                </p>
+                <a asp-controller="Employee" asp-action="Index" class="btn btn-outline-success">View Employees</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <i class="bi bi-gear-wide-connected text-warning fs-1 mb-3"></i>
+                <h5 class="card-title fw-bold">System Settings</h5>
+                <p class="card-text text-muted">
+                    Customize configurations and control access to system modules.
+                </p>
+                <a asp-controller="Home" asp-action="Privacy" class="btn btn-outline-warning">Settings</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        console.log("Home page loaded successfully.");
+    </script>
+}
